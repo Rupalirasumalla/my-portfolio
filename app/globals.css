@@ -1,0 +1,188 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+@font-face {
+  font-family: "Westhamp";
+  src: url("/fonts/Westhamp_Demo.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@import "tailwindcss";
+
+/* =========================================
+   PORTFOLIO DESIGN SYSTEM
+   INK NAVY · PARCHMENT · BURGUNDY
+========================================= */
+
+:root {
+  --ink-navy: #1B2A3D;
+  --parchment: #EDE3C8;
+  --burgundy: #5C1F2E;
+
+  --background: #1B2A3D;
+  --foreground: #EDE3C8;
+
+  --surface: #22354B;
+  --surface-light: #2A3D52;
+
+  --muted: rgba(237, 227, 200, 0.72);
+  --border: rgba(237, 227, 200, 0.16);
+
+  --accent: #5C1F2E;
+  --accent-hover: #713044;
+
+  --font-heading: Arial, Helvetica, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--parchment);
+  color: var(--ink-navy);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.06em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Typography utilities */
+
+.text-ink {
+  color: var(--ink-navy);
+}
+
+.text-parchment {
+  color: var(--parchment);
+}
+
+.text-burgundy {
+  color: var(--burgundy);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+/* Surface utilities */
+
+.navy-surface {
+  background: var(--surface);
+}
+
+.navy-surface-light {
+  background: var(--surface-light);
+}
+
+.burgundy-surface {
+  background: var(--burgundy);
+}
+
+.parchment-surface {
+  background: var(--parchment);
+  color: var(--ink-navy);
+}
+
+/* Glass panels */
+
+.glass-panel {
+  background: rgba(237, 227, 200, 0.045);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Accent effects */
+
+.burgundy-glow {
+  box-shadow: 0 0 60px rgba(92, 31, 46, 0.28);
+}
+
+.parchment-glow {
+  box-shadow: 0 0 60px rgba(237, 227, 200, 0.08);
+}
+
+.burgundy-gradient {
+  background: linear-gradient(
+    135deg,
+    #5C1F2E,
+    #713044,
+    #1B2A3D
+  );
+}
+
+/* Links and buttons */
+
+.accent-button {
+  background: var(--burgundy);
+  color: var(--parchment);
+  transition: all 0.3s ease;
+}
+
+.accent-button:hover {
+  background: var(--parchment);
+  color: var(--ink-navy);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ink-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--burgundy);
+  border-radius: 20px;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
